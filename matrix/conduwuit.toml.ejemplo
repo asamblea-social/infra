@@ -1,0 +1,35 @@
+# /etc/conduwuit/conduwuit.toml — Continuwuity de asamblea.social (ejemplo publicado; generado originalmente por m2b)
+# Ejemplo completo del paquete: /etc/conduwuit/conduwuit.toml.ejemplo-26.9.1
+# Llega al servicio como credencial (LoadCredential): para aplicar cambios hay que REINICIAR.
+[global]
+server_name = "m.asamblea.social"
+address = ["127.0.0.1"]
+port = 8008
+allow_federation = true
+allow_encryption = true
+allow_room_creation = true
+allow_public_room_directory_over_federation = false
+new_user_displayname_suffix = ""
+max_request_size = 20971520
+cache_capacity_modifier = 0.5
+log = "info"
+
+# Registro cerrado. Invitaciones: '!admin token' en la sala de administración (o el puente con Akkoma).
+allow_registration = false
+
+[global.well_known]
+client = "https://m.asamblea.social"
+server = "m.asamblea.social:443"
+support_mxid = "@nosotros:m.asamblea.social"
+
+# --- Inicio de sesión delegado a Akkoma (puente OIDC matrix-idp). Añadido por o4. ---
+[global.oauth.oidc]
+discovery_url = "https://m.asamblea.social/idp"
+client_id = "continuwuity"
+client_secret = "<RELLENAR: igual a CLIENT_SECRET de /etc/matrix-idp/idp.conf>"
+additional_scopes = ["profile"]
+provider_name = "Asamblea Social"
+prompt_for_localpart = false
+preferred_username_claim = "preferred_username"
+profile_key_map = { displayname = "name" }
+profile_key_import_mode = "on_registration"

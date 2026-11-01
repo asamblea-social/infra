@@ -1,0 +1,25 @@
+# /etc/systemd/system/matrix-idp.service — puente OIDC Akkoma → Matrix (Continuwuity)
+[Unit]
+Description=Puente OIDC Akkoma -> Matrix (Continuwuity)
+After=network-online.target akkoma.service
+Wants=network-online.target
+[Service]
+Type=simple
+User=matrix-idp
+Group=matrix-idp
+WorkingDirectory=/opt/matrix-idp
+ExecStart=/opt/mumble-auth/bin/gunicorn --bind 127.0.0.1:8092 --workers 1 --threads 4 --timeout 30 --chdir /opt/matrix-idp idp:app
+Restart=on-failure
+RestartSec=5
+LogsDirectory=matrix-idp
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectHome=true
+ProtectSystem=strict
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+[Install]
+WantedBy=multi-user.target

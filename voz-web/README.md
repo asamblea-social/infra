@@ -25,4 +25,4 @@ Probado con node v18.20.4 y npm 9.2.0.
 - Unidad: ../systemd/voz-bridge.service (gunicorn, 127.0.0.1:8091)
 - Sitio en lighttpd: ../lighttpd/conf-available/41-voz-asamblea.conf
 - Los secretos viven en /etc/voz-bridge.conf, que NO está en este repo
-  (se respalda cifrado por acceso en el repo privado bckups).
+  (se respalda cifrado con age en el repo privado bckups).

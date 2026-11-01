@@ -1,26 +1,39 @@
-# asamblea.social Infrastructure
-Configuración del servidor de asamblea.social
+# asamblea.social — infraestructura
+
+**asamblea.social es un proyecto de código abierto.** Somos una plataforma de comunicación
+para la organización social, construida con software libre y federado, y por eso publicamos
+nuestro software: la configuración del servidor y el código que hemos escrito o modificado
+están aquí para que cualquier colectivo pueda revisarlo, aprender de él, reutilizarlo y
+mejorarlo. Creemos en la propiedad comunitaria de las herramientas que usamos.
+
+## Qué se publica y qué NUNCA se publica
+- **Sí:** configuración de servicios, unidades de systemd, código propio (puentes de
+  autenticación, autenticador de Mumble, scripts de respaldo) y parches a proyectos libres.
+- **Nunca:** contraseñas, tokens, llaves privadas ni datos de las personas usuarias. Los
+  archivos con secretos se publican como `*.ejemplo`, con `<RELLENAR>` en lugar de los valores.
+  Antes de cada publicación se audita el contenido contra los secretos reales del servidor.
 
 ## Servicios
-- **Akkoma** - Instancia fediverso en asamblea.social
-- **Mumble** - Servidor de voz con autenticación Akkoma
-- **mumble-web** - Cliente web en mumble.asamblea.social
-- **lighttpd** - Proxy reverso
-- **stunnel** - Túnel TLS para Mumble
+| Servicio | Dirección | Qué es |
+|---|---|---|
+| Akkoma | asamblea.social | Red social federada (Fediverso) |
+| Voz | voz.asamblea.social | Sala de voz: entras con tu cuenta de Akkoma, sin otra contraseña |
+| Mumble | mumble.asamblea.social | Cliente web de Mumble (autenticación con cuentas de Akkoma) |
+| Pad | pad.asamblea.social | Etherpad: documentos colaborativos |
+| Matrix | m.asamblea.social | Chat cifrado (Continuwuity): entras con tu cuenta de Akkoma |
 
-## Correo saliente
-- Proveedor: Proton Mail (smtp.protonmail.ch:587, STARTTLS)
-- Remitente: no.contestar@asamblea.social
-- Configurado en: /etc/akkoma/config.exs (credenciales) + DB (email/notify_email)
-- Nota: el campo email/notify_email se almacena en PostgreSQL en formato Erlang ETF, no editar manualmente
+## Piezas propias
+- `mumble-auth/` — autenticador de Mumble contra Akkoma y puente OAuth → boleto para la sala de voz.
+- `matrix-idp/` — puente OpenID Connect: convierte el OAuth2 de Akkoma en OIDC para Matrix.
+- `voz-web/` — parche de mumble-web para la entrada sin contraseña.
+- `akkoma/backup.sh` — respaldo nocturno **cifrado con age** (en el servidor solo vive la llave
+  pública) y `akkoma/respaldo-publicar.sh` (historial de respaldo de un solo commit).
 
-## Notas
-- Las contraseñas están omitidas, usar variables de entorno o /etc/mumble-auth.conf
-- Certificados Let's Encrypt en /etc/letsencrypt/
-- murmurd 1.5 compilado desde fuente en /usr/sbin/murmurd
+## Seguridad
+- lighttpd delante de todo; cada servicio escucha solo en 127.0.0.1.
+- fail2ban contra registros y accesos abusivos; registro con aprobación manual.
+- Respaldos cifrados y verificados cada noche.
 
-## Puertos
-- 80/443 - HTTP/HTTPS (lighttpd)
-- 2024 - SSH
-- 6777 - Mumble TCP/UDP
-- 64738 - Mumble WebSocket (stunnel → murmurd)
+## Licencia
+Salvo indicación en contrario, el código propio de este repositorio se publica bajo la licencia
+**GPL-3.0** (ver `LICENSE`). Los proyectos de terceros conservan sus propias licencias.

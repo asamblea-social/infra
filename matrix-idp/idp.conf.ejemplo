@@ -1,0 +1,10 @@
+# /etc/matrix-idp/idp.conf — puente OIDC Akkoma → Matrix (ejemplo publicado: rellenar los valores <RELLENAR>)
+ISSUER=https://m.asamblea.social/idp
+AKKOMA_BASE_URL=https://asamblea.social
+AKKOMA_CLIENT_ID=<RELLENAR: client_id de la app registrada en Akkoma (POST /api/v1/apps)>
+AKKOMA_CLIENT_SECRET=<RELLENAR: client_secret de esa app>
+CLIENT_ID=continuwuity
+CLIENT_SECRET=<RELLENAR: secreto aleatorio largo; el mismo que client_secret en conduwuit.toml>
+CLIENT_REDIRECT_URI=https://m.asamblea.social/_continuwuity/oidc/complete
+# Cliente de prueba en /idp/prueba/inicio — APAGAR (0) tras la prueba O3
+TEST_CLIENT_ENABLED=0

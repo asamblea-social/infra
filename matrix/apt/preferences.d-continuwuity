@@ -1,0 +1,8 @@
+Explanation: Del repo de Continuwuity solo puede venir el paquete continuwuity; nada más.
+Package: *
+Pin: origin forgejo.ellis.link
+Pin-Priority: 1
+
+Package: continuwuity
+Pin: origin forgejo.ellis.link
+Pin-Priority: 500

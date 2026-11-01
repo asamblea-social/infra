@@ -1,0 +1,7 @@
+# Continuwuity (Matrix) — repo firmado; ver también /etc/apt/preferences.d/continuwuity
+Types: deb
+URIs: https://forgejo.ellis.link/api/packages/continuwuation/debian
+Suites: bookworm
+Components: stable
+Architectures: amd64
+Signed-By: /etc/apt/keyrings/forgejo-continuwuation.asc
